@@ -13,7 +13,7 @@ use Monolog\Test\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
-class StraightFlushHandsComparison extends TestCase
+class StraightFlushHandsComparisonTest extends TestCase
 {
     #[Test]
     #[DataProvider('casesProvider')]

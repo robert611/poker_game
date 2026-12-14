@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-class FlushHandComparison extends TestCase
+class FlushHandComparisonTest extends TestCase
 {
     #[Test]
     #[DataProvider('casesProvider')]

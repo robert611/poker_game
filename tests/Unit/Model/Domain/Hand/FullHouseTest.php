@@ -117,8 +117,8 @@ class FullHouseTest extends TestCase
                     Card::create(CardRank::ACE, CardSuit::DIAMONDS),
                 ],
                 [
-                    'threeCards' => CardRank::KING,
-                    'pair' => CardRank::ACE,
+                    'threeCardsRank' => CardRank::KING,
+                    'pairRank' => CardRank::ACE,
                 ],
             ],
             [
@@ -132,8 +132,8 @@ class FullHouseTest extends TestCase
                     Card::create(CardRank::ACE, CardSuit::DIAMONDS),
                 ],
                 [
-                    'threeCards' => CardRank::KING,
-                    'pair' => CardRank::ACE,
+                    'threeCardsRank' => CardRank::KING,
+                    'pairRank' => CardRank::ACE,
                 ],
             ],
             [
@@ -146,8 +146,8 @@ class FullHouseTest extends TestCase
                     Card::create(CardRank::TWO, CardSuit::DIAMONDS),
                 ],
                 [
-                    'threeCards' => null,
-                    'pair' => null,
+                    'threeCardsRank' => null,
+                    'pairRank' => null,
                 ],
             ],
         ];

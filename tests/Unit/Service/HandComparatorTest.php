@@ -143,15 +143,14 @@ class HandComparatorTest extends TestCase
             2,
             [
                 Card::create(CardRank::ACE, CardSuit::SPADES),
-                Card::create(CardRank::THREE, CardSuit::DIAMONDS),
-                Card::create(CardRank::NINE, CardSuit::CLUBS),
+                Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
             ],
             Hand::HIGHEST_CARD,
         );
         $thirdUserCards = UserCards::create(
             3,
             [
-                Card::create(CardRank::SIX, CardSuit::HEARTS),
+                Card::create(CardRank::FIVE, CardSuit::CLUBS),
                 Card::create(CardRank::ACE, CardSuit::HEARTS),
             ],
             Hand::HIGHEST_CARD,
@@ -196,9 +195,9 @@ class HandComparatorTest extends TestCase
         self::assertInstanceOf(GameResult::class, $gameResult);
         self::assertEquals(1, $gameResult->getUserResultByUserId(5)->getPlace()); // Three of a kind
         self::assertEquals(2, $gameResult->getUserResultByUserId(4)->getPlace()); // Two pairs
-        self::assertEquals(3, $gameResult->getUserResultByUserId(1)->getPlace()); // Highest card Ace
-        self::assertEquals(3, $gameResult->getUserResultByUserId(2)->getPlace()); // Highest card Ace
-        self::assertEquals(3, $gameResult->getUserResultByUserId(3)->getPlace()); // Highest card Ace
+        self::assertEquals(3, $gameResult->getUserResultByUserId(1)->getPlace()); // Highest card Ace and five
+        self::assertEquals(3, $gameResult->getUserResultByUserId(2)->getPlace()); // Highest card Ace and five
+        self::assertEquals(3, $gameResult->getUserResultByUserId(3)->getPlace()); // Highest card Ace and five
         self::assertEquals(6, $gameResult->getUserResultByUserId(6)->getPlace()); // Highest card jack
     }
 }

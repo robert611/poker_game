@@ -7,7 +7,6 @@ namespace App\Model\Domain;
 use App\Model\Domain\Hand\Flush;
 use App\Model\Domain\Hand\FourOfAKind;
 use App\Model\Domain\Hand\FullHouse;
-use App\Model\Domain\Hand\HighestCard;
 use App\Model\Domain\Hand\Pair;
 use App\Model\Domain\Hand\RoyalFlush;
 use App\Model\Domain\Hand\Straight;
@@ -17,6 +16,7 @@ use App\Model\Domain\Hand\TwoPairs;
 use App\Model\Domain\HandComparison\FlushHandComparison;
 use App\Model\Domain\HandComparison\FourOfAKindHandComparison;
 use App\Model\Domain\HandComparison\FullHouseHandComparison;
+use App\Model\Domain\HandComparison\HighestCardHandComparison;
 use App\Model\Domain\HandComparison\OnePairHandComparison;
 use App\Model\Domain\HandComparison\StraightFlushHandComparison;
 use App\Model\Domain\HandComparison\StraightHandComparison;
@@ -88,10 +88,7 @@ enum Hand: int
         }
 
         if ($firstHand === Hand::HIGHEST_CARD) {
-            $firstHandHighestCard = HighestCard::getHighestCard($firstHandCards);
-            $secondHandHighestCard = HighestCard::getHighestCard($secondHandCards);
-
-            return $firstHandHighestCard->getRank()->getStrength() <=> $secondHandHighestCard->getRank()->getStrength();
+            return HighestCardHandComparison::compare($firstHandCards, $secondHandCards);
         }
 
         if ($firstHand === Hand::PAIR) {

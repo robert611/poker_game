@@ -130,7 +130,7 @@ class ThreeOfAKindHandComparisonTest extends TestCase
                     Card::create(CardRank::TWO, CardSuit::CLUBS),
                     Card::create(CardRank::JACK, CardSuit::CLUBS),
                 ],
-                HandComparisonInterface::FIRST_PLAYER_WINS,
+                HandComparisonInterface::DRAW, // Five best cards are identical, cards outside of them must not decide the result
             ],
         ];
     }

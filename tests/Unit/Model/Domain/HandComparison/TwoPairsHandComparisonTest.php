@@ -106,7 +106,7 @@ class TwoPairsHandComparisonTest extends TestCase
                     Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
                     Card::create(CardRank::THREE, CardSuit::DIAMONDS),
                 ],
-                HandComparisonInterface::FIRST_PLAYER_WINS,
+                HandComparisonInterface::DRAW, // Five best cards are identical, cards outside of them must not decide the result
             ],
         ];
     }

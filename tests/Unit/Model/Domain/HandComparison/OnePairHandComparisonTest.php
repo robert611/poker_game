@@ -101,7 +101,7 @@ class OnePairHandComparisonTest extends TestCase
                     Card::create(CardRank::TEN, CardSuit::HEARTS),
                     Card::create(CardRank::JACK, CardSuit::HEARTS),
                 ],
-                HandComparisonInterface::FIRST_PLAYER_WINS,
+                HandComparisonInterface::DRAW, // Five best cards are identical, cards outside of them must not decide the result
             ],
             [
                 Hand::PAIR,
@@ -147,7 +147,7 @@ class OnePairHandComparisonTest extends TestCase
                     Card::create(CardRank::TEN, CardSuit::HEARTS),
                     Card::create(CardRank::JACK, CardSuit::HEARTS),
                 ],
-                HandComparisonInterface::SECOND_PLAYER_WINS,
+                HandComparisonInterface::DRAW, // Five best cards are identical, cards outside of them must not decide the result
             ],
         ];
     }

@@ -112,6 +112,30 @@ class FourOfAKindHandComparisonTest extends TestCase
                 ],
                 HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
+            // Only one kicker counts, so a stronger second leftover card does not decide the result
+            [
+                Hand::FOUR_OF_A_KIND,
+                [
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                    Card::create(CardRank::ACE, CardSuit::CLUBS),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::CLUBS),
+                ],
+                Hand::FOUR_OF_A_KIND,
+                [
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                    Card::create(CardRank::ACE, CardSuit::SPADES),
+                    Card::create(CardRank::TWO, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::DRAW,
+            ],
         ];
     }
 }

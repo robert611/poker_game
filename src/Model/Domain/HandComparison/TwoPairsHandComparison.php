@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Model\Domain\HandComparison;
 
-use App\Model\Domain\Card;
 use App\Model\Domain\CardRank;
 use App\Model\Domain\Hand\TwoPairs;
 
@@ -26,25 +25,10 @@ class TwoPairsHandComparison implements HandComparisonInterface
             return $firstHandPairsRanks[1]->getStrength() <=> $secondHandPairsRanks[1]->getStrength();
         }
 
-        // Both of the two pairs are of identical rank, compare kickers
-        $firstPlayerLeftOverCards = Card::sortCardsFromTheHighest(TwoPairs::getLeftOverCards($firstPlayerCards));
-        $secondPlayerLeftOverCards = Card::sortCardsFromTheHighest(TwoPairs::getLeftOverCards($secondPlayerCards));
-
-        for ($i = 0; $i < count($firstPlayerLeftOverCards); $i++) {
-            if (false === isset($secondPlayerLeftOverCards[$i])) {
-                return self::FIRST_PLAYER_WINS;
-            }
-
-            $firstPlayerCartStrength = $firstPlayerLeftOverCards[$i]->getRank()->getStrength();
-            $secondPlayerCartStrength = $secondPlayerLeftOverCards[$i]->getRank()->getStrength();
-
-            if ($firstPlayerCartStrength > $secondPlayerCartStrength) {
-                return self::FIRST_PLAYER_WINS;
-            } else if ($firstPlayerCartStrength < $secondPlayerCartStrength) {
-                return self::SECOND_PLAYER_WINS;
-            }
-        }
-
-        return self::DRAW;
+        return KickersComparison::compare(
+            TwoPairs::getLeftOverCards($firstPlayerCards),
+            TwoPairs::getLeftOverCards($secondPlayerCards),
+            KickersComparison::TWO_PAIRS_KICKERS,
+        );
     }
 }

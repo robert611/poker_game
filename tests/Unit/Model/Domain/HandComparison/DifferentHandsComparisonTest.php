@@ -6,6 +6,7 @@ use App\Model\Domain\Card;
 use App\Model\Domain\CardRank;
 use App\Model\Domain\CardSuit;
 use App\Model\Domain\Hand;
+use App\Model\Domain\HandComparison\HandComparisonInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -38,7 +39,7 @@ class DifferentHandsComparisonTest extends TestCase
                 [],
                 Hand::ROYAL_FLUSH,
                 [],
-                -1,
+                HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
             [
                 Hand::TWO_PAIRS,
@@ -55,14 +56,14 @@ class DifferentHandsComparisonTest extends TestCase
                     Card::create(CardRank::THREE, CardSuit::DIAMONDS),
                     Card::create(CardRank::THREE, CardSuit::SPADES),
                 ],
-                0,
+                HandComparisonInterface::DRAW,
             ],
             [
                 Hand::THREE_OF_A_KIND,
                 [],
                 Hand::TWO_PAIRS,
                 [],
-                1,
+                HandComparisonInterface::FIRST_PLAYER_WINS,
             ],
         ];
     }

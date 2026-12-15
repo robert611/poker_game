@@ -47,7 +47,7 @@ class TwoPairsHandComparisonTest extends TestCase
                     Card::create(CardRank::NINE, CardSuit::DIAMONDS),
                     Card::create(CardRank::NINE, CardSuit::HEARTS),
                 ],
-                -1,
+                HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
             [
                 Hand::TWO_PAIRS,
@@ -64,7 +64,7 @@ class TwoPairsHandComparisonTest extends TestCase
                     Card::create(CardRank::ACE, CardSuit::DIAMONDS),
                     Card::create(CardRank::ACE, CardSuit::SPADES),
                 ],
-                0,
+                HandComparisonInterface::DRAW,
             ],
             [
                 Hand::TWO_PAIRS,
@@ -83,7 +83,7 @@ class TwoPairsHandComparisonTest extends TestCase
                     Card::create(CardRank::TEN, CardSuit::CLUBS),
                     Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
                 ],
-                1,
+                HandComparisonInterface::FIRST_PLAYER_WINS,
             ],
             [
                 Hand::TWO_PAIRS,

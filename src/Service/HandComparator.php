@@ -17,39 +17,33 @@ class HandComparator
      */
     public function compareHands(array $usersCards): GameResult
     {
-        $draws = [];
-
-        usort($usersCards, function (UserCards $a, UserCards $b) use (&$draws) {
-            $comparison = Hand::compareHands($b->getHand(), $b->getCards(), $a->getHand(), $a->getCards());
-
-            if (HandComparisonInterface::DRAW === $comparison) {
-                $draws[] = [$a->getUserId(), $b->getUserId()];
-            }
-
-            return $comparison;
-        });
+        usort($usersCards, fn (UserCards $a, UserCards $b) => self::compare($b, $a));
 
         $userResults = [];
         $currentPlace = 1;
 
         foreach ($usersCards as $key => $userCards) {
-            if (false === isset($usersCards[$key - 1])) {
-                $place = 1;
-            } else if (in_array([$usersCards[$key - 1]->getUserId(), $userCards->getUserId()], $draws)) {
-                $place = $currentPlace;
-            } else {
+            $isDrawWithPreviousUser =
+                isset($usersCards[$key - 1])
+                && HandComparisonInterface::DRAW === self::compare($usersCards[$key - 1], $userCards);
+
+            if (false === $isDrawWithPreviousUser) {
                 $currentPlace = $key + 1;
-                $place = $currentPlace;
             }
 
             $userResults[] = UserResult::create(
                 $userCards->getUserId(),
                 $userCards->getCards(),
-                $place,
+                $currentPlace,
                 $userCards->getHand(),
             );
         }
 
         return GameResult::create($userResults);
+    }
+
+    private static function compare(UserCards $first, UserCards $second): int
+    {
+        return Hand::compareHands($first->getHand(), $first->getCards(), $second->getHand(), $second->getCards());
     }
 }

@@ -200,4 +200,44 @@ class HandComparatorTest extends TestCase
         self::assertEquals(3, $gameResult->getUserResultByUserId(3)->getPlace()); // Highest card Ace and five
         self::assertEquals(6, $gameResult->getUserResultByUserId(6)->getPlace()); // Highest card jack
     }
+
+    #[Test]
+    public function canRecognizeADrawRegardlessOfTheOrderInWhichPlayersWereCompared(): void
+    {
+        // given
+        $firstUserCards = UserCards::create(
+            1,
+            [
+                Card::create(CardRank::KING, CardSuit::HEARTS),
+            ],
+            Hand::HIGHEST_CARD,
+        );
+        $secondUserCards = UserCards::create(
+            2,
+            [
+                Card::create(CardRank::ACE, CardSuit::SPADES),
+            ],
+            Hand::HIGHEST_CARD,
+        );
+        $thirdUserCards = UserCards::create(
+            3,
+            [
+                Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+            ],
+            Hand::HIGHEST_CARD,
+        );
+
+        // when
+        $handComparator = new HandComparator();
+        $gameResult = $handComparator->compareHands([
+            $firstUserCards,
+            $secondUserCards,
+            $thirdUserCards,
+        ]);
+
+        // then
+        self::assertEquals(1, $gameResult->getUserResultByUserId(2)->getPlace()); // Highest card Ace
+        self::assertEquals(1, $gameResult->getUserResultByUserId(3)->getPlace()); // Highest card Ace
+        self::assertEquals(3, $gameResult->getUserResultByUserId(1)->getPlace()); // Highest card King
+    }
 }

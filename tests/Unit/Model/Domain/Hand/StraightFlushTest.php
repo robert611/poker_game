@@ -78,6 +78,54 @@ class StraightFlushTest extends TestCase
                     Card::create(CardRank::EIGHT, CardSuit::SPADES),
                 ],
             ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                ],
+                [
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                ],
+            ],
+            [
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                ],
+                [
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                ],
+            ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::QUEEN, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                ],
+                [],
+            ],
         ];
     }
 }

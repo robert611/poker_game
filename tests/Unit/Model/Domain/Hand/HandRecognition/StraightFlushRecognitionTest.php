@@ -8,6 +8,7 @@ use App\Model\Domain\Card;
 use App\Model\Domain\CardRank;
 use App\Model\Domain\CardSuit;
 use App\Model\Domain\Hand\StraightFlush;
+use App\Model\Domain\Hand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -86,6 +87,58 @@ class StraightFlushRecognitionTest extends TestCase
                 ],
                 true,
             ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                ],
+                true,
+            ],
+            [
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                ],
+                true,
+            ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::QUEEN, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                ],
+                false,
+            ],
         ];
+    }
+
+    #[Test]
+    public function canRecognizeStraightFlushAsHandWhenHigherCardOfTheSameSuitIsOutsideOfTheSequence(): void
+    {
+        $cards = [
+            Card::create(CardRank::KING, CardSuit::HEARTS),
+            Card::create(CardRank::NINE, CardSuit::HEARTS),
+            Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+            Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+            Card::create(CardRank::SIX, CardSuit::HEARTS),
+            Card::create(CardRank::FIVE, CardSuit::HEARTS),
+            Card::create(CardRank::TWO, CardSuit::CLUBS),
+        ];
+
+        self::assertSame(Hand::STRAIGHT_FLUSH, Hand::recognizeHand($cards));
     }
 }

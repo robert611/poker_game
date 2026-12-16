@@ -89,6 +89,29 @@ class StraightFlushHandsComparisonTest extends TestCase
                 ],
                 HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
+            [
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                ],
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::TEN, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::EIGHT, CardSuit::SPADES),
+                    Card::create(CardRank::SEVEN, CardSuit::SPADES),
+                    Card::create(CardRank::SIX, CardSuit::SPADES),
+                    Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                HandComparisonInterface::SECOND_PLAYER_WINS,
+            ],
         ];
     }
 }

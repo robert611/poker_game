@@ -76,6 +76,20 @@ enum CardRank: string
         return false;
     }
 
+    /**
+     * Checks if $currentRank comes right after $previousRank in a straight going down, for instance
+     * a nine after a ten. Ace is the only card that is both the highest and the lowest one in a straight,
+     * so it also comes right after a two: 5-4-3-2-A
+     */
+    public static function isNextLowerInStraight(CardRank $previousRank, CardRank $currentRank): bool
+    {
+        if (self::isRankOneSmaller($previousRank, $currentRank)) {
+            return true;
+        }
+
+        return $previousRank === self::TWO && $currentRank === self::ACE;
+    }
+
     public static function isRankTheSame(CardRank $firstRank, CardRank $secondRank): bool
     {
         if ($secondRank->getStrength() === $firstRank->getStrength()) {

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Model\Domain\HandComparison;
 
-use App\Model\Domain\Card;
 use App\Model\Domain\Hand\StraightFlush;
 
 class StraightFlushHandComparison implements HandComparisonInterface
@@ -15,26 +14,22 @@ class StraightFlushHandComparison implements HandComparisonInterface
         // If two players have a flush, they compare the largest value card in the flush to
         // determine the winner. If the highest value card is the same, they compare their next
         // highest cards.
+        // In a straight flush from ace to five the highest card is five.
 
         $firstPlayerCards = StraightFlush::getCardsComprisingStraightFlush($firstPlayerCards);
         $secondPlayerCards = StraightFlush::getCardsComprisingStraightFlush($secondPlayerCards);
 
-        $firstPlayerCards = Card::sortCardsFromTheHighest($firstPlayerCards);
-        $secondPlayerCards = Card::sortCardsFromTheHighest($secondPlayerCards);
+        $firstPlayerHighestStrength = isset($firstPlayerCards[0]) ? $firstPlayerCards[0]->getRank()->getStrength() : 0;
+        $secondPlayerHighestStrength = isset($secondPlayerCards[0])
+            ? $secondPlayerCards[0]->getRank()->getStrength()
+            : 0;
 
-        for ($i = 0; $i < count($firstPlayerCards); $i++) {
-            if (false === isset($secondPlayerCards[$i])) {
-                return self::FIRST_PLAYER_WINS;
-            }
+        if ($firstPlayerHighestStrength > $secondPlayerHighestStrength) {
+            return self::FIRST_PLAYER_WINS;
+        }
 
-            $firstPlayerCartStrength = $firstPlayerCards[$i]->getRank()->getStrength();
-            $secondPlayerCartStrength = $secondPlayerCards[$i]->getRank()->getStrength();
-
-            if ($firstPlayerCartStrength > $secondPlayerCartStrength) {
-                return self::FIRST_PLAYER_WINS;
-            } else if ($firstPlayerCartStrength < $secondPlayerCartStrength) {
-                return self::SECOND_PLAYER_WINS;
-            }
+        if ($firstPlayerHighestStrength < $secondPlayerHighestStrength) {
+            return self::SECOND_PLAYER_WINS;
         }
 
         return self::DRAW;

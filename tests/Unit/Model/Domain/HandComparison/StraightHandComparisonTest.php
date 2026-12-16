@@ -101,6 +101,78 @@ class StraightHandComparisonTest extends TestCase
                 ],
                 HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
+            // Straight from ace to five is the weakest one, its highest card is five
+            [
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::CLUBS),
+                    Card::create(CardRank::NINE, CardSuit::DIAMONDS),
+                ],
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::TWO, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                    Card::create(CardRank::FOUR, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::SIX, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::SECOND_PLAYER_WINS,
+            ],
+            // Two straights from ace to five are a draw
+            [
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::CLUBS),
+                    Card::create(CardRank::NINE, CardSuit::DIAMONDS),
+                ],
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::ACE, CardSuit::SPADES),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::CLUBS),
+                    Card::create(CardRank::FIVE, CardSuit::SPADES),
+                    Card::create(CardRank::QUEEN, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::DRAW,
+            ],
+            // Straight from ten to ace beats straight from ace to five
+            [
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::ACE, CardSuit::SPADES),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::CLUBS),
+                    Card::create(CardRank::FIVE, CardSuit::SPADES),
+                    Card::create(CardRank::QUEEN, CardSuit::HEARTS),
+                    Card::create(CardRank::EIGHT, CardSuit::CLUBS),
+                ],
+                Hand::STRAIGHT,
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::CLUBS),
+                    Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::JACK, CardSuit::SPADES),
+                    Card::create(CardRank::TEN, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                HandComparisonInterface::SECOND_PLAYER_WINS,
+            ],
         ];
     }
 }

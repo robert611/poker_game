@@ -12,6 +12,7 @@ class StraightFlush
 {
     /**
      * @param Card[] $cards
+     *
      * @return Card[]
      */
     public static function getCardsComprisingStraightFlush(array $cards): array
@@ -32,7 +33,7 @@ class StraightFlush
                 continue; // Must be at least five cards of the same suit
             }
 
-            $suitCards = Card::sortCardsFromTheHighest($suitCards);
+            $suitCards = Straight::sortCardsForSequence($suitCards);
 
             $cardsInOrder = 0;
 
@@ -44,12 +45,12 @@ class StraightFlush
 
                 $previousSuitCard = $suitCards[$key - 1];
 
-                $isRankOneSmaller = CardRank::isRankOneSmaller(
+                $isNextLowerInStraight = CardRank::isNextLowerInStraight(
                     $previousSuitCard->getRank(),
                     $currentSuitCard->getRank(),
                 );
 
-                if ($isRankOneSmaller) {
+                if ($isNextLowerInStraight) {
                     $cardsInOrder += 1;
 
                     if ($cardsInOrder >= 5) {

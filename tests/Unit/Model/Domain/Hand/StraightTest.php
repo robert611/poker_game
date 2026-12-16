@@ -84,6 +84,45 @@ class StraightTest extends TestCase
                     Card::create(CardRank::TWO, CardSuit::DIAMONDS),
                 ],
             ],
+            // Ace can be the lowest card of a straight: 5-4-3-2-A
+            [
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::CLUBS),
+                    Card::create(CardRank::NINE, CardSuit::DIAMONDS),
+                ],
+                [
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                ],
+            ],
+            // Low ace continues the sequence below the two: 6-5-4-3-2-A
+            [
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::SIX, CardSuit::CLUBS),
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                ],
+                [
+                    Card::create(CardRank::SIX, CardSuit::CLUBS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                ],
+            ],
         ];
     }
 }

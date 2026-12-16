@@ -4,32 +4,27 @@ declare(strict_types=1);
 
 namespace App\Model\Domain\HandComparison;
 
-use App\Model\Domain\Card;
 use App\Model\Domain\Hand\Straight;
 
 class StraightHandComparison implements HandComparisonInterface
 {
     public static function compare(array $firstPlayerCards, array $secondPlayerCards): int
     {
-        $firstPlayerCards = Straight::getLongestSequenceOfCards($firstPlayerCards);
-        $secondPlayerCards = Straight::getLongestSequenceOfCards($secondPlayerCards);
+        // Straights are compared only by their highest card, as the rest of the straight follows from it.
+        // In a straight from ace to five the highest card is five, so it is the weakest straight.
 
-        $firstPlayerCards = Card::sortCardsFromTheHighest($firstPlayerCards);
-        $secondPlayerCards = Card::sortCardsFromTheHighest($secondPlayerCards);
+        $firstPlayerHighestRank = Straight::getStraightHighestRank($firstPlayerCards);
+        $secondPlayerHighestRank = Straight::getStraightHighestRank($secondPlayerCards);
 
-        for ($i = 0; $i < count($firstPlayerCards); $i++) {
-            if (false === isset($secondPlayerCards[$i])) {
-                return self::FIRST_PLAYER_WINS;
-            }
+        $firstPlayerHighestStrength = $firstPlayerHighestRank?->getStrength() ?? 0;
+        $secondPlayerHighestStrength = $secondPlayerHighestRank?->getStrength() ?? 0;
 
-            $firstPlayerCartStrength = $firstPlayerCards[$i]->getRank()->getStrength();
-            $secondPlayerCartStrength = $secondPlayerCards[$i]->getRank()->getStrength();
+        if ($firstPlayerHighestStrength > $secondPlayerHighestStrength) {
+            return self::FIRST_PLAYER_WINS;
+        }
 
-            if ($firstPlayerCartStrength > $secondPlayerCartStrength) {
-                return self::FIRST_PLAYER_WINS;
-            } else if ($firstPlayerCartStrength < $secondPlayerCartStrength) {
-                return self::SECOND_PLAYER_WINS;
-            }
+        if ($firstPlayerHighestStrength < $secondPlayerHighestStrength) {
+            return self::SECOND_PLAYER_WINS;
         }
 
         return self::DRAW;

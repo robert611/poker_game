@@ -9,9 +9,9 @@ use App\Model\Domain\CardRank;
 use App\Model\Domain\CardSuit;
 use App\Model\Domain\Hand;
 use App\Model\Domain\HandComparison\HandComparisonInterface;
-use Monolog\Test\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 class StraightFlushHandsComparisonTest extends TestCase
 {
@@ -111,6 +111,52 @@ class StraightFlushHandsComparisonTest extends TestCase
                     Card::create(CardRank::TWO, CardSuit::DIAMONDS),
                 ],
                 HandComparisonInterface::SECOND_PLAYER_WINS,
+            ],
+            [
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                ],
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::TWO, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::SPADES),
+                    Card::create(CardRank::FOUR, CardSuit::SPADES),
+                    Card::create(CardRank::FIVE, CardSuit::SPADES),
+                    Card::create(CardRank::SIX, CardSuit::SPADES),
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::KING, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::SECOND_PLAYER_WINS,
+            ],
+            [
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                ],
+                Hand::STRAIGHT_FLUSH,
+                [
+                    Card::create(CardRank::ACE, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::FOUR, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::HEARTS),
+                    Card::create(CardRank::QUEEN, CardSuit::SPADES),
+                    Card::create(CardRank::EIGHT, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::DRAW,
             ],
         ];
     }

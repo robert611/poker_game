@@ -123,6 +123,32 @@ class StraightFlushRecognitionTest extends TestCase
                 ],
                 false,
             ],
+            // Ace can be the lowest card of a straight: 5-4-3-2-A
+            [
+                [
+                    Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FOUR, CardSuit::DIAMONDS),
+                    Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                ],
+                true,
+            ],
+            // Straight cannot wrap around the ace: Q-K-A-2-3
+            [
+                [
+                    Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::ACE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                    Card::create(CardRank::THREE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::EIGHT, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                ],
+                false,
+            ],
         ];
     }
 

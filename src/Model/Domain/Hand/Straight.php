@@ -15,7 +15,7 @@ class Straight
      */
     public static function getLongestSequenceOfCards(array $cards): array
     {
-        $cards = Card::sortCardsFromTheHighest($cards);
+        $cards = self::sortCardsForSequence($cards);
 
         $sequences = [[]];
 
@@ -31,12 +31,12 @@ class Straight
                 continue;
             }
 
-            $isRankOneSmaller = CardRank::isRankOneSmaller(
+            $isNextLowerInStraight = CardRank::isNextLowerInStraight(
                 $previousSuitCard->getRank(),
                 $card->getRank(),
             );
 
-            if ($isRankOneSmaller) {
+            if ($isNextLowerInStraight) {
                 $sequences[array_key_last($sequences)][] = $card;
                 continue;
             }
@@ -55,6 +55,41 @@ class Straight
         }
 
         return $longestSequence;
+    }
+
+    /**
+     * Sorts cards from the highest and repeats an ace at the end, because in a straight an ace can also be
+     * the lowest card, for instance A-K-2 is sorted as A-K-2-A
+     *
+     * @param Card[] $cards
+     * @return Card[]
+     */
+    public static function sortCardsForSequence(array $cards): array
+    {
+        $cards = Card::sortCardsFromTheHighest($cards);
+
+        if (isset($cards[0]) && $cards[0]->getRank() === CardRank::ACE) {
+            $cards[] = $cards[0];
+        }
+
+        return $cards;
+    }
+
+    /**
+     * Returns the highest card rank of the straight, which decides between two straights.
+     * For a straight from ace to five it is five, because there the ace is the lowest card.
+     *
+     * @param Card[] $cards
+     */
+    public static function getStraightHighestRank(array $cards): ?CardRank
+    {
+        $longestSequence = self::getLongestSequenceOfCards($cards);
+
+        if (count($longestSequence) < 5) {
+            return null;
+        }
+
+        return $longestSequence[0]->getRank();
     }
 
     /**

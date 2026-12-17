@@ -43,11 +43,11 @@ enum Hand: int
             self::PAIR => 'Para',
             self::TWO_PAIRS => 'Dwie pary',
             self::THREE_OF_A_KIND => 'Trójka',
-            self::STRAIGHT => 'Street',
-            self::FLUSH => 'Strit',
+            self::STRAIGHT => 'Strit',
+            self::FLUSH => 'Kolor',
             self::FULL_HOUSE => 'Full',
             self::FOUR_OF_A_KIND => 'Kareta',
-            self::STRAIGHT_FLUSH => 'Mały poker',
+            self::STRAIGHT_FLUSH => 'Poker',
             self::ROYAL_FLUSH => 'Poker królewski',
         };
     }

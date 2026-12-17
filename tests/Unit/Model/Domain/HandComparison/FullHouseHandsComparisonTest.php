@@ -95,6 +95,52 @@ class FullHouseHandsComparisonTest extends TestCase
                 ],
                 HandComparisonInterface::SECOND_PLAYER_WINS,
             ],
+            [
+                Hand::FULL_HOUSE,
+                [
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                Hand::FULL_HOUSE,
+                [
+                    Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::QUEEN, CardSuit::SPADES),
+                    Card::create(CardRank::QUEEN, CardSuit::CLUBS),
+                    Card::create(CardRank::TWO, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::CLUBS),
+                    Card::create(CardRank::FIVE, CardSuit::DIAMONDS),
+                    Card::create(CardRank::EIGHT, CardSuit::SPADES),
+                ],
+                HandComparisonInterface::FIRST_PLAYER_WINS,
+            ],
+            [
+                Hand::FULL_HOUSE,
+                [
+                    Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::QUEEN, CardSuit::SPADES),
+                    Card::create(CardRank::QUEEN, CardSuit::HEARTS),
+                    Card::create(CardRank::SEVEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::SEVEN, CardSuit::SPADES),
+                    Card::create(CardRank::SEVEN, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                ],
+                Hand::FULL_HOUSE,
+                [
+                    Card::create(CardRank::QUEEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::QUEEN, CardSuit::SPADES),
+                    Card::create(CardRank::QUEEN, CardSuit::CLUBS),
+                    Card::create(CardRank::SEVEN, CardSuit::DIAMONDS),
+                    Card::create(CardRank::SEVEN, CardSuit::SPADES),
+                    Card::create(CardRank::THREE, CardSuit::HEARTS),
+                    Card::create(CardRank::THREE, CardSuit::CLUBS),
+                ],
+                HandComparisonInterface::DRAW,
+            ],
         ];
     }
 }

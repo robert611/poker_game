@@ -8,6 +8,7 @@ use App\Model\Domain\Card;
 use App\Model\Domain\CardRank;
 use App\Model\Domain\CardSuit;
 use App\Model\Domain\Hand\FullHouse;
+use App\Model\Domain\Hand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -74,6 +75,46 @@ class FullHouseRecognitionTest extends TestCase
                 ],
                 true,
             ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                true,
+            ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::EIGHT, CardSuit::HEARTS),
+                    Card::create(CardRank::FIVE, CardSuit::CLUBS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                false,
+            ],
         ];
+    }
+
+    #[Test]
+    public function canRecognizeFullHouseAsHandWhenThereAreTwoThreeOfAKinds(): void
+    {
+        $cards = [
+            Card::create(CardRank::KING, CardSuit::DIAMONDS),
+            Card::create(CardRank::KING, CardSuit::SPADES),
+            Card::create(CardRank::KING, CardSuit::HEARTS),
+            Card::create(CardRank::NINE, CardSuit::SPADES),
+            Card::create(CardRank::NINE, CardSuit::HEARTS),
+            Card::create(CardRank::NINE, CardSuit::CLUBS),
+            Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+        ];
+
+        self::assertSame(Hand::FULL_HOUSE, Hand::recognizeHand($cards));
     }
 }

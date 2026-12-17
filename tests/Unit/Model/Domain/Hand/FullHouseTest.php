@@ -87,6 +87,28 @@ class FullHouseTest extends TestCase
                     'pair' => [],
                 ],
             ],
+            [
+                [
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                [
+                    'threeCards' => [
+                        Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                        Card::create(CardRank::KING, CardSuit::SPADES),
+                        Card::create(CardRank::KING, CardSuit::HEARTS),
+                    ],
+                    'pair' => [
+                        Card::create(CardRank::NINE, CardSuit::SPADES),
+                        Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -148,6 +170,36 @@ class FullHouseTest extends TestCase
                 [
                     'threeCardsRank' => null,
                     'pairRank' => null,
+                ],
+            ],
+            [
+                [
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                [
+                    'threeCardsRank' => CardRank::KING,
+                    'pairRank' => CardRank::NINE,
+                ],
+            ],
+            [
+                [
+                    Card::create(CardRank::NINE, CardSuit::SPADES),
+                    Card::create(CardRank::NINE, CardSuit::HEARTS),
+                    Card::create(CardRank::NINE, CardSuit::CLUBS),
+                    Card::create(CardRank::KING, CardSuit::DIAMONDS),
+                    Card::create(CardRank::KING, CardSuit::SPADES),
+                    Card::create(CardRank::KING, CardSuit::HEARTS),
+                    Card::create(CardRank::TWO, CardSuit::DIAMONDS),
+                ],
+                [
+                    'threeCardsRank' => CardRank::KING,
+                    'pairRank' => CardRank::NINE,
                 ],
             ],
         ];

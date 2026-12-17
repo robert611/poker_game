@@ -11,11 +11,15 @@ use App\Model\Domain\Hand;
 class FullHouse
 {
     /**
+     * The highest three of a kind makes the three. The pair is the highest of the remaining ranks with
+     * at least two cards, so with seven cards it can also be two cards of a second, lower three of a kind.
+     *
      * @param Card[] $cards
      * @return array{threeCards: Card[], pair: Card[]}
      */
     public static function getFullHouseCards(array $cards): array
     {
+        // Ranks are ordered from the highest, so the first matching rank is always the strongest one
         $ranksCards = Hand::getRanksWithTheirCards($cards);
 
         $threeCards = [];
@@ -24,18 +28,23 @@ class FullHouse
         foreach ($ranksCards as $rankCards) {
             if (count($rankCards) === 3) {
                 $threeCards = $rankCards;
+                break;
+            }
+        }
+
+        foreach ($ranksCards as $rankCards) {
+            if ($rankCards === $threeCards) {
+                continue;
             }
 
-            if (count($rankCards) === 2) {
-                if (count($pair) > 0) {
-                    if ($rankCards[0]->getRank()->getStrength() > $pair[0]->getRank()->getStrength()) {
-                        $pair = $rankCards;
-                    }
-                    continue;
-                }
-
-                $pair = $rankCards;
+            if (count($rankCards) === 2 || count($rankCards) === 3) {
+                $pair = array_slice($rankCards, 0, 2);
+                break;
             }
+        }
+
+        if (empty($threeCards) || empty($pair)) {
+            return ['threeCards' => [], 'pair' => []];
         }
 
         return ['threeCards' => $threeCards, 'pair' => $pair];
@@ -63,26 +72,6 @@ class FullHouse
      */
     public static function isRecognizedFullHouse(array $cards): bool
     {
-        $ranksCards = Hand::getRanksWithTheirCards($cards);
-
-        $threeCards = false;
-        $pair = false;
-
-        /** @var Card[] $rankCards */
-        foreach ($ranksCards as $rankCards) {
-            if (count($rankCards) === 3) {
-                $threeCards = true;
-            }
-
-            if (count($rankCards) === 2) {
-                $pair = true;
-            }
-        }
-
-        if ($threeCards && $pair) {
-            return true;
-        }
-
-        return false;
+        return false === empty(self::getFullHouseCards($cards)['threeCards']);
     }
 }

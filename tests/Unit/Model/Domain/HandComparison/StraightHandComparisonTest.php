@@ -9,9 +9,9 @@ use App\Model\Domain\CardRank;
 use App\Model\Domain\CardSuit;
 use App\Model\Domain\Hand;
 use App\Model\Domain\HandComparison\HandComparisonInterface;
-use Monolog\Test\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 class StraightHandComparisonTest extends TestCase
 {

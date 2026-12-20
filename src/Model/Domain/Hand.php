@@ -128,7 +128,7 @@ enum Hand: int
 
     /**
      * @param Card[] $cards
-     * @return array<int, Card[]>
+     * @return array<string, Card[]>
      */
     public static function getRanksWithTheirCards(array $cards): array
     {

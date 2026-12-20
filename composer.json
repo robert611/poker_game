@@ -84,6 +84,10 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "importmap:install": "symfony-cmd"
         },
+        "code-check": [
+            "./vendor/bin/phpstan analyse",
+            "./vendor/bin/phpunit"
+        ],
         "post-install-cmd": [
             "@auto-scripts"
         ],
@@ -101,6 +105,7 @@
         }
     },
     "require-dev": {
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "11.*",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",

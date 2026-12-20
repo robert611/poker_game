@@ -20,7 +20,7 @@ class GameResult
     }
 
     /**
-     * @var UserResult[] $userResults
+     * @param UserResult[] $userResults
      */
     public static function create(array $userResults): self
     {

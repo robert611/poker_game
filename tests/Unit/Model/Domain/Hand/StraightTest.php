@@ -22,7 +22,7 @@ class StraightTest extends TestCase
     }
 
     /**
-     * @return array<int, Card[]>
+     * @return array<int, array{Card[], Card[]}>
      */
     public static function canGetLongestSequenceOfCardsProvider(): array
     {

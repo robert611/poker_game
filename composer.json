@@ -85,6 +85,7 @@
             "importmap:install": "symfony-cmd"
         },
         "code-check": [
+            "./vendor/bin/phpcs",
             "./vendor/bin/phpstan analyse",
             "./vendor/bin/phpunit"
         ],
@@ -107,6 +108,7 @@
     "require-dev": {
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "11.*",
+        "squizlabs/php_codesniffer": "^4.0",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
         "symfony/debug-bundle": "8.2.*",

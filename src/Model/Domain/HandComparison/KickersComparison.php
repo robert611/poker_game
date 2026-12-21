@@ -51,7 +51,7 @@ class KickersComparison
 
             if ($firstPlayerCardStrength > $secondPlayerCardStrength) {
                 return HandComparisonInterface::FIRST_PLAYER_WINS;
-            } else if ($firstPlayerCardStrength < $secondPlayerCardStrength) {
+            } elseif ($firstPlayerCardStrength < $secondPlayerCardStrength) {
                 return HandComparisonInterface::SECOND_PLAYER_WINS;
             }
         }

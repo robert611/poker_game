@@ -27,7 +27,7 @@ class FlushHandComparison implements HandComparisonInterface
 
             if ($firstPlayerCartStrength > $secondPlayerCartStrength) {
                 return self::FIRST_PLAYER_WINS;
-            } else if ($firstPlayerCartStrength < $secondPlayerCartStrength) {
+            } elseif ($firstPlayerCartStrength < $secondPlayerCartStrength) {
                 return self::SECOND_PLAYER_WINS;
             }
         }

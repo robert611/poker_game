@@ -10,3 +10,26 @@ services:
         ports:
             - "8000:8000"
         command: php -S 0.0.0.0:8000 -t public
+        depends_on:
+            database:
+                condition: service_healthy
+
+    database:
+        image: postgres:19.0-alpine
+        container_name: poker_game_database
+        environment:
+            POSTGRES_DB: poker_game
+            POSTGRES_USER: poker_game
+            POSTGRES_PASSWORD: password
+        volumes:
+            - database_data:/var/lib/postgresql
+        ports:
+            - "127.0.0.1:5433:5432"
+        healthcheck:
+            test: ["CMD", "pg_isready", "-U", "poker_game", "-d", "poker_game"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+volumes:
+    database_data:

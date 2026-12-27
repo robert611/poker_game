@@ -6,10 +6,11 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libicu-dev \
     libxml2-dev \
+    libpq-dev \
     && docker-php-ext-install \
         intl \
         zip \
-        pdo_mysql \
+        pdo_pgsql \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pecl install xdebug && docker-php-ext-enable xdebug

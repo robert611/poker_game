@@ -31,5 +31,20 @@ services:
             timeout: 5s
             retries: 10
 
+    node:
+        image: node:26.15.1-alpine
+        container_name: poker_game_node
+        user: node
+        working_dir: /app
+        environment:
+            API_URL: http://php:8000
+        volumes:
+            - ./frontend:/app
+        ports:
+            - "127.0.0.1:5173:5173"
+        command: sh -c "npm install && npm run dev -- --host"
+        depends_on:
+            - php
+
 volumes:
     database_data:

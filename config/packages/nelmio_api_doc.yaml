@@ -1,0 +1,11 @@
+nelmio_api_doc:
+    html_config:
+        assets_mode: bundle # Serve Swagger UI from the application instead of a CDN
+    documentation:
+        info:
+            title: Poker Game API
+            description: REST API for a Texas Hold'em poker game
+            version: 1.0.0
+    areas: # to filter documented areas
+        path_patterns:
+            - ^/api(?!/doc$) # Accepts routes under /api except /api/doc

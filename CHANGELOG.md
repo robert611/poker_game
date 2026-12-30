@@ -1,0 +1,11 @@
+## 1.0.0 (2026-12-21)
+- Stan aplikacji na dzień 21 grudnia 2026 roku
+
+## 1.0.1 (0000-00-00 00:00)
+- Dodano uruchamianie testów PHPUnit w GitHub Actions
+- Dodano bazę danych PostgreSQL 19.0 do konfiguracji dockera
+- Usunięto paczki Stimulus, Turbo i AssetMapper
+- Dodano dokumentację REST API za pomocą NelmioApiDocBundle
+- Update wersji Symfony z 8.2.1 do 8.2.2 oraz Twig z 3.31.1 do 3.32.1
+- Dodano endpoint `/api/health` sprawdzający, czy API działa
+- Dodano projekt frontendu w Vue.js wraz z kontenerem node

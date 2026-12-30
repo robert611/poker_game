@@ -1,7 +1,7 @@
 ## 1.0.0 (2026-12-21)
 - Stan aplikacji na dzień 21 grudnia 2026 roku
 
-## 1.0.1 (0000-00-00 00:00)
+## 1.0.1 (2026-12-30 21:10)
 - Dodano uruchamianie testów PHPUnit w GitHub Actions
 - Dodano bazę danych PostgreSQL 19.0 do konfiguracji dockera
 - Usunięto paczki Stimulus, Turbo i AssetMapper

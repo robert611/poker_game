@@ -8,3 +8,6 @@ parameters:
         - vendor/autoload.php
     excludePaths:
         - tests/bootstrap.php
+    ignoreErrors:
+        -
+            message: '#Property .*\\Entity\\.*::\$id is never written, only read.#'

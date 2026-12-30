@@ -9,3 +9,7 @@
 - Update wersji Symfony z 8.2.1 do 8.2.2 oraz Twig z 3.31.1 do 3.32.1
 - Dodano endpoint `/api/health` sprawdzający, czy API działa
 - Dodano projekt frontendu w Vue.js wraz z kontenerem node
+
+## 1.0.2 (0000-00-00 00:00)
+- Wygenerowano brakującą migrację dla symfony/messenger
+- Dodano encję użytkownika

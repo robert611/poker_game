@@ -13,4 +13,5 @@
 ## 1.0.2 (0000-00-00 00:00)
 - Wygenerowano brakującą migrację dla symfony/messenger
 - Dodano encję użytkownika
+- Dodano endpoint `/api/register` do rejestracji konta
 - Dodano dama/doctrine-test-bundle, który cofa zmiany w bazie po każdym teście

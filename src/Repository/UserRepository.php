@@ -34,4 +34,31 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->persist($user);
         $this->getEntityManager()->flush();
     }
+
+    /**
+     * PostgreSQL compares text case-sensitively, so without LOWER "Word" and "word" would be two different users
+     */
+    public function isUsernameTaken(string $username): bool
+    {
+        $usersCount = $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->where('LOWER(u.username) = LOWER(:username)')
+            ->setParameter('username', $username)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $usersCount > 0;
+    }
+
+    public function isEmailTaken(string $email): bool
+    {
+        $usersCount = $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->where('LOWER(u.email) = LOWER(:email)')
+            ->setParameter('email', $email)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $usersCount > 0;
+    }
 }

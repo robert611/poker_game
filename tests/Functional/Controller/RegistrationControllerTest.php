@@ -1,0 +1,156 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Functional\Controller;
+
+use App\Repository\UserRepository;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+final class RegistrationControllerTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    private UserRepository $userRepository;
+    private UserPasswordHasherInterface $passwordHasher;
+
+    protected function setUp(): void
+    {
+        $this->client = self::createClient();
+        $this->userRepository = self::getContainer()->get(UserRepository::class);
+        $this->passwordHasher = self::getContainer()->get(UserPasswordHasherInterface::class);
+    }
+
+    #[Test]
+    public function it_registers_user(): void
+    {
+        // given
+        $data = [
+            'username' => 'Victor_1',
+            'email' => 'victor@example.com',
+            'password' => 'password1234',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/register', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(201);
+
+        // and then
+        $user = $this->userRepository->findOneBy(['username' => 'Victor_1']);
+        self::assertNotNull($user);
+        self::assertSame('victor@example.com', $user->getEmail());
+        self::assertSame(['ROLE_USER'], $user->getRoles());
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(
+            [
+                'id' => $user->getId(),
+                'username' => 'Victor_1',
+            ],
+            $response,
+        );
+
+        // and then (password is stored as a hash)
+        self::assertNotSame('password1234', $user->getPassword());
+        self::assertTrue($this->passwordHasher->isPasswordValid($user, 'password1234'));
+    }
+
+    #[Test]
+    #[DataProvider('provideInvalidData')]
+    public function it_rejects_invalid_data(
+        string $username,
+        string $email,
+        string $password,
+        string $expectedInvalidField,
+    ): void {
+        // given
+        $data = [
+            'username' => $username,
+            'email' => $email,
+            'password' => $password,
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/register', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(422);
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame([$expectedInvalidField], array_column($response['violations'], 'propertyPath'));
+
+        // and then
+        self::assertSame(0, $this->userRepository->count());
+    }
+
+    #[Test]
+    public function it_rejects_taken_username_and_email_regardless_of_letter_case(): void
+    {
+        // given
+        $this->client->jsonRequest('POST', '/api/register', [
+            'username' => 'Victor_1',
+            'email' => 'victor@example.com',
+            'password' => 'password1234',
+        ]);
+
+        // and given
+        $data = [
+            'username' => 'VICTOR_1',
+            'email' => 'Victor@Example.com',
+            'password' => 'password1234',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/register', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(422);
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(['username', 'email'], array_column($response['violations'], 'propertyPath'));
+
+        // and then
+        self::assertSame(1, $this->userRepository->count());
+    }
+
+    /**
+     * @return iterable<string, array{string, string, string, string}>
+     */
+    public static function provideInvalidData(): iterable
+    {
+        return [
+            'too short username' => [
+                'victor1',
+                'victor@example.com',
+                'password1234',
+                'username',
+            ],
+            'username with forbidden characters' => [
+                'victor_1!',
+                'victor@example.com',
+                'password1234',
+                'username',
+            ],
+            'invalid email' => [
+                'Victor_1',
+                'victor',
+                'password1234',
+                'email',
+            ],
+            'too short password' => [
+                'Victor_1',
+                'victor@example.com',
+                '12345678901',
+                'password',
+            ],
+        ];
+    }
+}

@@ -12,6 +12,7 @@ const emit = defineEmits<{ loggedIn: [user: User] }>()
 const username = ref('')
 const email = ref('')
 const password = ref('')
+const passwordConfirmation = ref('')
 const violations = ref<Violation[]>([])
 const errorMessage = ref('')
 const isSending = ref(false)
@@ -26,6 +27,12 @@ function fieldErrors(field: string): string {
 async function register() {
     violations.value = []
     errorMessage.value = ''
+
+    if (password.value !== passwordConfirmation.value) {
+        violations.value = [{ propertyPath: 'passwordConfirmation', title: 'Hasła nie są takie same.' }]
+        return
+    }
+
     isSending.value = true
 
     try {
@@ -91,6 +98,19 @@ async function login() {
                 required
             >
             <span id="password-error" role="alert">{{ fieldErrors('password') }}</span>
+        </p>
+
+        <p>
+            <label for="password-confirmation">Powtórz hasło</label>
+            <input
+                id="password-confirmation"
+                v-model="passwordConfirmation"
+                type="password"
+                autocomplete="new-password"
+                aria-describedby="password-confirmation-error"
+                required
+            >
+            <span id="password-confirmation-error" role="alert">{{ fieldErrors('passwordConfirmation') }}</span>
         </p>
 
         <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>

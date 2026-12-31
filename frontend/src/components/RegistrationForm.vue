@@ -69,19 +69,19 @@ async function login() {
         <h2>Rejestracja</h2>
 
         <p>
-            <label for="username">Nazwa użytkownika</label><br>
+            <label for="username">Nazwa użytkownika</label>
             <input id="username" v-model="username" autocomplete="username" aria-describedby="username-error" required>
-            <br><span id="username-error" role="alert">{{ fieldErrors('username') }}</span>
+            <span id="username-error" role="alert">{{ fieldErrors('username') }}</span>
         </p>
 
         <p>
-            <label for="email">E-mail</label><br>
+            <label for="email">E-mail</label>
             <input id="email" v-model="email" type="email" autocomplete="email" aria-describedby="email-error" required>
-            <br><span id="email-error" role="alert">{{ fieldErrors('email') }}</span>
+            <span id="email-error" role="alert">{{ fieldErrors('email') }}</span>
         </p>
 
         <p>
-            <label for="password">Hasło</label><br>
+            <label for="password">Hasło</label>
             <input
                 id="password"
                 v-model="password"
@@ -90,7 +90,7 @@ async function login() {
                 aria-describedby="password-error"
                 required
             >
-            <br><span id="password-error" role="alert">{{ fieldErrors('password') }}</span>
+            <span id="password-error" role="alert">{{ fieldErrors('password') }}</span>
         </p>
 
         <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>

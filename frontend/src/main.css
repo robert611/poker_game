@@ -1,0 +1,174 @@
+:root {
+    --felt: #14633f;
+    --felt-dark: #06291a;
+    --gold: #e5c26b;
+    --card: #fdfbf5;
+    --ink: #1c1c1c;
+    --red: #b3202c;
+    --red-dark: #861620;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--felt-dark) radial-gradient(ellipse at center, var(--felt), var(--felt-dark)) fixed;
+    color: var(--card);
+    font-family: system-ui, sans-serif;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1.5rem;
+    background: rgb(0 0 0 / 35%);
+    border-bottom: 1px solid var(--gold);
+
+    h1 {
+        margin: 0 auto 0 0;
+        color: var(--gold);
+        font-family: Georgia, serif;
+        font-size: 1.5rem;
+    }
+
+    p {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+
+    > [role="alert"] {
+        margin: 0;
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border-radius: 0.5rem;
+    }
+}
+
+[role="alert"] {
+    color: var(--red);
+}
+
+/* Looks like an ace of spades, with the index in two opposite corners */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    padding: 2.5rem 3rem;
+    background: var(--card);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 50%);
+    color: var(--ink);
+
+    &::before,
+    &::after {
+        position: absolute;
+        content: "A\A\2660\FE0E" / "";
+        font: bold 1.25rem/1 Georgia, serif;
+        text-align: center;
+        white-space: pre;
+    }
+
+    &::before {
+        top: 1rem;
+        left: 1rem;
+    }
+
+    &::after {
+        right: 1rem;
+        bottom: 1rem;
+        rotate: 180deg;
+    }
+
+    h2 {
+        margin: 0 0 1.5rem;
+        font-family: Georgia, serif;
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+    }
+
+    span[role="alert"] {
+        display: block;
+        font-size: 0.875rem;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+input,
+button {
+    padding: 0.625rem 0.75rem;
+    border: 1px solid #767676;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+input {
+    width: 100%;
+    background: #fff;
+    color: var(--ink);
+}
+
+button {
+    background: transparent;
+    border-color: currentcolor;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    &:hover {
+        background: rgb(128 128 128 / 25%);
+    }
+
+    &:disabled {
+        cursor: wait;
+        opacity: 0.6;
+    }
+}
+
+button[type="submit"] {
+    margin-bottom: 0.75rem;
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 600;
+
+    &:hover {
+        background: var(--red-dark);
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.card :focus-visible {
+    outline-color: var(--felt);
+}

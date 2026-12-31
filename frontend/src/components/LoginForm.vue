@@ -40,12 +40,12 @@ async function login() {
         <h2>Logowanie</h2>
 
         <p>
-            <label for="username">Nazwa użytkownika</label><br>
+            <label for="username">Nazwa użytkownika</label>
             <input id="username" v-model="username" autocomplete="username" required>
         </p>
 
         <p>
-            <label for="password">Hasło</label><br>
+            <label for="password">Hasło</label>
             <input id="password" v-model="password" type="password" autocomplete="current-password" required>
         </p>
 

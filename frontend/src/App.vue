@@ -48,24 +48,30 @@ async function logout() {
 </script>
 
 <template>
-    <h1>Poker Game</h1>
+    <header>
+        <h1>Poker Game</h1>
 
-    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
+        <template v-if="user">
+            <p>Zalogowano jako {{ user.username }}</p>
+            <button type="button" @click="logout">Wyloguj</button>
+        </template>
+    </header>
 
-    <p v-if="isLoading">Ładowanie...</p>
+    <main>
+        <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
 
-    <template v-else-if="user">
-        <p>Zalogowano jako {{ user.username }}</p>
-        <button type="button" @click="logout">Wyloguj</button>
-    </template>
+        <p v-if="isLoading">Ładowanie...</p>
 
-    <template v-else-if="isRegistering">
-        <RegistrationForm @logged-in="showPlayer" />
-        <button type="button" @click="isRegistering = false">Mam już konto</button>
-    </template>
+        <section v-else-if="!user" class="card">
+            <template v-if="isRegistering">
+                <RegistrationForm @logged-in="showPlayer" />
+                <button type="button" @click="isRegistering = false">Mam już konto</button>
+            </template>
 
-    <template v-else>
-        <LoginForm @logged-in="showPlayer" />
-        <button type="button" @click="isRegistering = true">Załóż konto</button>
-    </template>
+            <template v-else>
+                <LoginForm @logged-in="showPlayer" />
+                <button type="button" @click="isRegistering = true">Załóż konto</button>
+            </template>
+        </section>
+    </main>
 </template>

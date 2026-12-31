@@ -7,6 +7,7 @@ namespace App\Tests\Functional\Controller;
 use App\Tests\Common\Fixtures;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -14,11 +15,21 @@ final class LoginControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
     private Fixtures $fixtures;
+    private CacheItemPoolInterface $rateLimiterCache;
 
     protected function setUp(): void
     {
         $this->client = self::createClient(server: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
         $this->fixtures = self::getContainer()->get(Fixtures::class);
+        $this->rateLimiterCache = self::getContainer()->get('cache.rate_limiter');
+    }
+
+    protected function tearDown(): void
+    {
+        // failed logins are counted in the cache, which DAMA does not roll back
+        $this->rateLimiterCache->clear();
+
+        parent::tearDown();
     }
 
     #[Test]
@@ -78,6 +89,37 @@ final class LoginControllerTest extends WebTestCase
 
         // and then
         self::assertBrowserNotHasCookie('MOCKSESSID');
+    }
+
+    #[Test]
+    public function it_blocks_login_after_too_many_failed_attempts(): void
+    {
+        // given
+        $this->fixtures->aCustomUser('Victor_1', 'victor@example.com', 'password1234');
+
+        // and given
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->client->jsonRequest('POST', '/api/login', [
+                'username' => 'Victor_1',
+                'password' => 'password12345',
+            ]);
+        }
+
+        // when (even the correct password is rejected now)
+        $this->client->jsonRequest('POST', '/api/login', [
+            'username' => 'Victor_1',
+            'password' => 'password1234',
+        ]);
+
+        // then
+        self::assertResponseStatusCodeSame(401);
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(
+            ['error' => 'Too many failed login attempts, please try again in 1 minute.'],
+            $response,
+        );
     }
 
     /**

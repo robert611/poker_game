@@ -43,7 +43,7 @@ class LoginController extends AbstractController
     #[OA\Response(response: Response::HTTP_BAD_REQUEST, description: 'The username or password field is missing')]
     #[OA\Response(
         response: Response::HTTP_UNAUTHORIZED,
-        description: 'The username or password is incorrect',
+        description: 'The username or password is incorrect, or there were too many failed attempts',
         content: new OA\JsonContent(
             required: ['error'],
             properties: [new OA\Property(property: 'error', type: 'string', example: 'Invalid credentials.')],

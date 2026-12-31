@@ -15,7 +15,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class MeController extends AbstractController
 {
-    #[OA\Tag(name: 'Account')]
+    #[OA\Tag(name: 'Authentication')]
     #[OA\Get(summary: 'Returns the logged-in user')]
     #[OA\Response(
         response: Response::HTTP_OK,

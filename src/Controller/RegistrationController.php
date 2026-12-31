@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Dto\RegisterUserRequest;
+use App\DTO\RegisterUserRequest;
 use App\Entity\User;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class RegistrationController extends AbstractController
 {
-    #[OA\Tag(name: 'Account')]
+    #[OA\Tag(name: 'Authentication')]
     #[OA\Post(summary: 'Creates a new user account')]
     #[OA\Response(
         response: Response::HTTP_CREATED,

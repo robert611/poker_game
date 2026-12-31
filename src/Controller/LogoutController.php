@@ -14,7 +14,7 @@ class LogoutController extends AbstractController
     /**
      * The session is removed by logout (security.yaml) before this method runs
      */
-    #[OA\Tag(name: 'Account')]
+    #[OA\Tag(name: 'Authentication')]
     #[OA\Post(summary: 'Logs the user out and removes the session')]
     #[OA\Response(response: Response::HTTP_NO_CONTENT, description: 'The user is logged out')]
     #[Route('/api/logout', name: 'api_logout', methods: ['POST'], format: 'json')]

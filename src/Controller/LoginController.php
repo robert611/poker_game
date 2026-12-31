@@ -17,7 +17,7 @@ class LoginController extends AbstractController
     /**
      * The password is checked by json_login (security.yaml) before this method runs
      */
-    #[OA\Tag(name: 'Account')]
+    #[OA\Tag(name: 'Authentication')]
     #[OA\Post(summary: 'Logs the user in and starts a session')]
     #[OA\RequestBody(
         required: true,

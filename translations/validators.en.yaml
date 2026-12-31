@@ -2,5 +2,8 @@ user:
     username:
         taken: This username is already taken.
         invalid_characters: Use only letters a-z, digits and underscores.
+        forbidden_word: 'The username cannot contain "{{ word }}".'
     email:
         taken: This email is already used.
+    password:
+        contains_user_data: The password cannot contain your username or email.

@@ -25,3 +25,4 @@
 - Dodano ekran rejestracji w Vue.js
 - Dodano tłumaczenia komunikatów API na język polski (domyślny) i angielski
 - Dodano kolumny `created_at` i `updated_at` do tabeli użytkownika
+- Dodano zakaz używania nazwy użytkownika i adresu e-mail w haśle oraz zakazane słowa w nazwie użytkownika

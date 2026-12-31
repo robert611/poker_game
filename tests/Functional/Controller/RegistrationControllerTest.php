@@ -188,6 +188,12 @@ final class RegistrationControllerTest extends WebTestCase
                 'password1234',
                 'username',
             ],
+            'username with forbidden word' => [
+                'Super_Admin1',
+                'victor@example.com',
+                'password1234',
+                'username',
+            ],
             'invalid email' => [
                 'Victor_1',
                 'victor',
@@ -198,6 +204,24 @@ final class RegistrationControllerTest extends WebTestCase
                 'Victor_1',
                 'victor@example.com',
                 '12345678901',
+                'password',
+            ],
+            'too long password' => [
+                'Victor_1',
+                'victor@example.com',
+                str_repeat('a', 65),
+                'password',
+            ],
+            'password containing username' => [
+                'Victor_1',
+                'victor@example.com',
+                'my-VICTOR_1-password',
+                'password',
+            ],
+            'password containing email' => [
+                'Victor_1',
+                'victor@example.com',
+                'my-Victor@Example.com',
                 'password',
             ],
         ];

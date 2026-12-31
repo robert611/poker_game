@@ -2,5 +2,8 @@ user:
     username:
         taken: Ta nazwa użytkownika jest już zajęta.
         invalid_characters: Użyj tylko liter a-z, cyfr i podkreśleń.
+        forbidden_word: 'Nazwa użytkownika nie może zawierać „{{ word }}”.'
     email:
         taken: Ten adres e-mail jest już używany.
+    password:
+        contains_user_data: Hasło nie może zawierać nazwy użytkownika ani adresu e-mail.

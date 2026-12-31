@@ -1,0 +1,6 @@
+user:
+    username:
+        taken: This username is already taken.
+        invalid_characters: Use only letters a-z, digits and underscores.
+    email:
+        taken: This email is already used.

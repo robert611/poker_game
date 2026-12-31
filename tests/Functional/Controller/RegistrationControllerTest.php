@@ -121,6 +121,56 @@ final class RegistrationControllerTest extends WebTestCase
     }
 
     /**
+     * @param list<string> $expectedErrors
+     */
+    #[Test]
+    #[DataProvider('provideLanguages')]
+    public function it_returns_errors_in_requested_language(string $language, array $expectedErrors): void
+    {
+        // given
+        $this->fixtures->aCustomUser('Victor_1', 'victor@example.com', 'password1234');
+
+        // and given
+        $data = [
+            'username' => 'Victor_1',
+            'email' => 'victor@example.com',
+            'password' => '12345678901',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/register', $data, ['HTTP_ACCEPT_LANGUAGE' => $language]);
+
+        // then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame($expectedErrors, array_column($response['violations'], 'title'));
+    }
+
+    /**
+     * @return iterable<string, array{string, list<string>}>
+     */
+    public static function provideLanguages(): iterable
+    {
+        $polishErrors = [
+            'Ta nazwa użytkownika jest już zajęta.',
+            'Ten adres e-mail jest już używany.',
+            'Ta wartość jest zbyt krótka. Powinna mieć 12 lub więcej znaków.',
+        ];
+
+        return [
+            'polish' => ['pl', $polishErrors],
+            'english' => [
+                'en',
+                [
+                    'This username is already taken.',
+                    'This email is already used.',
+                    'This value is too short. It should have 12 characters or more.',
+                ],
+            ],
+            'unsupported language falls back to polish' => ['de', $polishErrors],
+        ];
+    }
+
+    /**
      * @return iterable<string, array{string, string, string, string}>
      */
     public static function provideInvalidData(): iterable

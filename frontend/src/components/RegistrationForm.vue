@@ -31,7 +31,7 @@ async function register() {
     try {
         const response = await fetch('/api/register', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept-Language': document.documentElement.lang },
             body: JSON.stringify({ username: username.value, email: email.value, password: password.value }),
         })
 
@@ -52,7 +52,7 @@ async function register() {
 async function login() {
     const response = await fetch('/api/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept-Language': document.documentElement.lang },
         body: JSON.stringify({ username: username.value, password: password.value }),
     })
 

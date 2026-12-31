@@ -23,3 +23,4 @@
 - Update wersji egulias/email-validator z 4.0.5 do 4.0.7
 - Dodano ekran logowania i wylogowanie w Vue.js
 - Dodano ekran rejestracji w Vue.js
+- Dodano tłumaczenia komunikatów API na język polski (domyślny) i angielski

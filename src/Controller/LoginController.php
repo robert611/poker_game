@@ -46,7 +46,13 @@ class LoginController extends AbstractController
         description: 'The username or password is incorrect, or there were too many failed attempts',
         content: new OA\JsonContent(
             required: ['error'],
-            properties: [new OA\Property(property: 'error', type: 'string', example: 'Invalid credentials.')],
+            properties: [
+                new OA\Property(
+                    property: 'error',
+                    type: 'string',
+                    example: 'Incorrect username or password. Usernames are case-sensitive.',
+                ),
+            ],
         ),
     )]
     #[Route('/api/login', name: 'api_login', methods: ['POST'], format: 'json')]

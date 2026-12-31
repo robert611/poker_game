@@ -85,10 +85,30 @@ final class LoginControllerTest extends WebTestCase
 
         // and then (the same message in every case, so it does not reveal whether the account exists)
         $response = json_decode($this->client->getResponse()->getContent(), true);
-        self::assertSame(['error' => 'Invalid credentials.'], $response);
+        self::assertSame(['error' => 'Incorrect username or password. Usernames are case-sensitive.'], $response);
 
         // and then
         self::assertBrowserNotHasCookie('MOCKSESSID');
+    }
+
+    #[Test]
+    public function it_returns_error_in_polish(): void
+    {
+        // given
+        $data = [
+            'username' => 'Victor_1',
+            'password' => 'password1234',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/login', $data, ['HTTP_ACCEPT_LANGUAGE' => 'pl']);
+
+        // then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(
+            ['error' => 'Nieprawidłowa nazwa użytkownika lub hasło. Wielkość liter ma znaczenie.'],
+            $response,
+        );
     }
 
     #[Test]

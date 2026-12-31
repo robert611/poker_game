@@ -1,5 +1,7 @@
 framework:
-    default_locale: en
+    default_locale: pl
+    enabled_locales: [pl, en] # The first one is used when the client asks for any other language
+    set_locale_from_accept_language: true
     translator:
         default_path: '%kernel.project_dir%/translations'
         fallbacks:

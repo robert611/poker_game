@@ -1,0 +1,6 @@
+user:
+    username:
+        taken: Ta nazwa użytkownika jest już zajęta.
+        invalid_characters: Użyj tylko liter a-z, cyfr i podkreśleń.
+    email:
+        taken: Ten adres e-mail jest już używany.

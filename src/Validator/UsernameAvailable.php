@@ -10,5 +10,5 @@ use Symfony\Component\Validator\Constraint;
 #[Attribute]
 class UsernameAvailable extends Constraint
 {
-    public string $message = 'This username is already taken.';
+    public string $message = 'user.username.taken';
 }

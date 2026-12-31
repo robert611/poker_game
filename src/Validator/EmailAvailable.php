@@ -10,5 +10,5 @@ use Symfony\Component\Validator\Constraint;
 #[Attribute]
 class EmailAvailable extends Constraint
 {
-    public string $message = 'This email is already used.';
+    public string $message = 'user.email.taken';
 }

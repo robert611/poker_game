@@ -16,17 +16,14 @@ async function login() {
     try {
         const response = await fetch('/api/login', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept-Language': document.documentElement.lang },
             body: JSON.stringify({ username: username.value, password: password.value }),
         })
 
         if (response.ok) {
             emit('loggedIn', await response.json())
         } else if (response.status === 401) {
-            const { error }: { error: string } = await response.json()
-            errorMessage.value = error === 'Invalid credentials.'
-                ? 'Nieprawidłowa nazwa użytkownika lub hasło. Wielkość liter ma znaczenie.'
-                : 'Zbyt wiele nieudanych prób. Spróbuj ponownie za minutę.'
+            errorMessage.value = (await response.json()).error
         } else {
             errorMessage.value = 'Coś poszło nie tak. Spróbuj ponownie później.'
         }

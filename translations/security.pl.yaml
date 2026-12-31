@@ -1,0 +1,2 @@
+# The keys are Symfony's own messages, this file replaces their default translations
+Invalid credentials.: Nieprawidłowa nazwa użytkownika lub hasło. Wielkość liter ma znaczenie.

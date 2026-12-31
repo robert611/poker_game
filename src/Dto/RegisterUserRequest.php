@@ -13,7 +13,7 @@ readonly class RegisterUserRequest
     public function __construct(
         #[Assert\NotBlank]
         #[Assert\Length(min: 8, max: 30)]
-        #[Assert\Regex('/^\w+$/D', message: 'Use only letters a-z, digits and underscores.')]
+        #[Assert\Regex('/^\w+$/D', message: 'user.username.invalid_characters')]
         #[UsernameAvailable]
         public string $username,
         #[Assert\NotBlank]

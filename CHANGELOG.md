@@ -10,7 +10,7 @@
 - Dodano endpoint `/api/health` sprawdzający, czy API działa
 - Dodano projekt frontendu w Vue.js wraz z kontenerem node
 
-## 1.0.2 (0000-00-00 00:00)
+## 1.0.2 (2026-12-31 20:15)
 - Wygenerowano brakującą migrację dla symfony/messenger
 - Dodano encję użytkownika
 - Dodano endpoint `/api/register` do rejestracji konta

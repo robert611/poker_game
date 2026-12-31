@@ -20,3 +20,4 @@
 - Dodano endpoint `/api/logout` do wylogowania
 - Dodano ochronę CSRF, która odrzuca żądania zmieniające dane wysłane z innych stron
 - Dodano limit 5 nieudanych prób logowania na minutę (paczka symfony/rate-limiter)
+- Update wersji egulias/email-validator z 4.0.5 do 4.0.7

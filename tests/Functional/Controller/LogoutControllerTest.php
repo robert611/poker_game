@@ -16,7 +16,7 @@ final class LogoutControllerTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = self::createClient();
+        $this->client = self::createClient(server: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
         $this->fixtures = self::getContainer()->get(Fixtures::class);
     }
 

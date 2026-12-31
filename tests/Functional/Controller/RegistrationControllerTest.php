@@ -21,7 +21,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = self::createClient();
+        $this->client = self::createClient(server: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
         $this->userRepository = self::getContainer()->get(UserRepository::class);
         $this->passwordHasher = self::getContainer()->get(UserPasswordHasherInterface::class);
         $this->fixtures = self::getContainer()->get(Fixtures::class);

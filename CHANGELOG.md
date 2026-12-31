@@ -16,3 +16,4 @@
 - Dodano endpoint `/api/register` do rejestracji konta
 - Dodano dama/doctrine-test-bundle, który cofa zmiany w bazie po każdym teście
 - Dodano endpoint `/api/login` do logowania
+- Dodano endpoint `/api/me` zwracający zalogowanego użytkownika

@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Dto\RegisterUserRequest;
 use App\Entity\User;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -41,6 +42,8 @@ class RegistrationController extends AbstractController
         $user->setUsername($registerUserRequest->username);
         $user->setEmail($registerUserRequest->email);
         $user->setPassword($passwordHasher->hashPassword($user, $registerUserRequest->password));
+        $user->setCreatedAt(new DateTimeImmutable());
+        $user->setUpdatedAt(new DateTimeImmutable());
 
         $entityManager->persist($user);
         $entityManager->flush();

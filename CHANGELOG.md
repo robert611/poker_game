@@ -24,3 +24,4 @@
 - Dodano ekran logowania i wylogowanie w Vue.js
 - Dodano ekran rejestracji w Vue.js
 - Dodano tłumaczenia komunikatów API na język polski (domyślny) i angielski
+- Dodano kolumny `created_at` i `updated_at` do tabeli użytkownika

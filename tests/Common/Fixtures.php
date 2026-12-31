@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Common;
 
 use App\Entity\User;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -22,6 +23,8 @@ readonly class Fixtures
         $user->setUsername($username);
         $user->setEmail($email);
         $user->setPassword($this->passwordHasher->hashPassword($user, $password));
+        $user->setCreatedAt(new DateTimeImmutable());
+        $user->setUpdatedAt(new DateTimeImmutable());
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();

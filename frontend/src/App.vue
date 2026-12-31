@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import LoginForm from './components/LoginForm.vue'
+import RegistrationForm from './components/RegistrationForm.vue'
 import type { User } from './User'
 
 const user = ref<User | null>(null)
 const isLoading = ref(true)
+const isRegistering = ref(false)
 const errorMessage = ref('')
 
 onMounted(async () => {
@@ -22,6 +24,11 @@ onMounted(async () => {
         isLoading.value = false
     }
 })
+
+function showPlayer(loggedInUser: User) {
+    user.value = loggedInUser
+    isRegistering.value = false // after logout the login form is shown again
+}
 
 async function logout() {
     errorMessage.value = ''
@@ -52,5 +59,13 @@ async function logout() {
         <button type="button" @click="logout">Wyloguj</button>
     </template>
 
-    <LoginForm v-else @logged-in="user = $event" />
+    <template v-else-if="isRegistering">
+        <RegistrationForm @logged-in="showPlayer" />
+        <button type="button" @click="isRegistering = false">Mam już konto</button>
+    </template>
+
+    <template v-else>
+        <LoginForm @logged-in="showPlayer" />
+        <button type="button" @click="isRegistering = true">Załóż konto</button>
+    </template>
 </template>

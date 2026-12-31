@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class RegistrationController extends AbstractController
 {
-    #[Route('/api/register', name: 'api_register', methods: ['POST'], format: 'json')]
+    #[OA\Tag(name: 'Account')]
     #[OA\Post(summary: 'Creates a new user account')]
     #[OA\Response(
         response: Response::HTTP_CREATED,
@@ -31,7 +31,7 @@ class RegistrationController extends AbstractController
         ),
     )]
     #[OA\Response(response: Response::HTTP_UNPROCESSABLE_ENTITY, description: 'The submitted data is invalid')]
-    #[OA\Tag(name: 'Account')]
+    #[Route('/api/register', name: 'api_register', methods: ['POST'], format: 'json')]
     public function register(
         #[MapRequestPayload(acceptFormat: 'json')] RegisterUserRequest $registerUserRequest,
         UserPasswordHasherInterface $passwordHasher,

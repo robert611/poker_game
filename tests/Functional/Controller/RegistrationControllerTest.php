@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Controller;
 
 use App\Repository\UserRepository;
+use App\Tests\Common\Fixtures;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -16,12 +17,14 @@ final class RegistrationControllerTest extends WebTestCase
     private KernelBrowser $client;
     private UserRepository $userRepository;
     private UserPasswordHasherInterface $passwordHasher;
+    private Fixtures $fixtures;
 
     protected function setUp(): void
     {
         $this->client = self::createClient();
         $this->userRepository = self::getContainer()->get(UserRepository::class);
         $this->passwordHasher = self::getContainer()->get(UserPasswordHasherInterface::class);
+        $this->fixtures = self::getContainer()->get(Fixtures::class);
     }
 
     #[Test]
@@ -94,11 +97,7 @@ final class RegistrationControllerTest extends WebTestCase
     public function it_rejects_taken_username_and_email_regardless_of_letter_case(): void
     {
         // given
-        $this->client->jsonRequest('POST', '/api/register', [
-            'username' => 'Victor_1',
-            'email' => 'victor@example.com',
-            'password' => 'password1234',
-        ]);
+        $this->fixtures->aCustomUser('Victor_1', 'victor@example.com', 'password1234');
 
         // and given
         $data = [

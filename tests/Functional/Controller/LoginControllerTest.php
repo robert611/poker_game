@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Functional\Controller;
+
+use App\Tests\Common\Fixtures;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+final class LoginControllerTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    private Fixtures $fixtures;
+
+    protected function setUp(): void
+    {
+        $this->client = self::createClient();
+        $this->fixtures = self::getContainer()->get(Fixtures::class);
+    }
+
+    #[Test]
+    public function it_logs_user_in(): void
+    {
+        // given
+        $user = $this->fixtures->aCustomUser('Victor_1', 'victor@example.com', 'password1234');
+
+        // and given
+        $data = [
+            'username' => 'Victor_1',
+            'password' => 'password1234',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/login', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(200);
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(
+            [
+                'id' => $user->getId(),
+                'username' => 'Victor_1',
+            ],
+            $response,
+        );
+
+        // and then (session cookie is set, MOCKSESSID is its name in tests)
+        self::assertBrowserHasCookie('MOCKSESSID');
+    }
+
+    #[Test]
+    #[DataProvider('provideIncorrectCredentials')]
+    public function it_rejects_incorrect_credentials(string $username, string $password): void
+    {
+        // given
+        $this->fixtures->aCustomUser('Victor_1', 'victor@example.com', 'password1234');
+
+        // and given
+        $data = [
+            'username' => $username,
+            'password' => $password,
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/login', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(401);
+
+        // and then (the same message in every case, so it does not reveal whether the account exists)
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame(['error' => 'Invalid credentials.'], $response);
+
+        // and then
+        self::assertBrowserNotHasCookie('MOCKSESSID');
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideIncorrectCredentials(): iterable
+    {
+        return [
+            'wrong password' => ['Victor_1', 'password12345'],
+            'unknown username' => ['Victor_2', 'password1234'],
+        ];
+    }
+}

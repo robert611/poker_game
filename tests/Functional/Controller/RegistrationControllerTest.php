@@ -10,6 +10,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpKernel\Event\ControllerArgumentsEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class RegistrationControllerTest extends WebTestCase
@@ -121,6 +123,50 @@ final class RegistrationControllerTest extends WebTestCase
     }
 
     /**
+     * @param array{username: string, email: string} $firstUser
+     * @param array{username: string, email: string} $secondUser
+     */
+    #[Test]
+    #[DataProvider('provideUsersRegisteringAtTheSameTime')]
+    public function it_rejects_second_of_two_users_registering_at_the_same_time(
+        array $firstUser,
+        array $secondUser,
+        string $expectedInvalidField,
+    ): void {
+        // given (first user is saved after the second one was validated, the validation has priority -10100)
+        self::getContainer()->get('event_dispatcher')->addListener(
+            KernelEvents::CONTROLLER_ARGUMENTS,
+            function (ControllerArgumentsEvent $event) use ($firstUser): void {
+                // the error response is rendered with a sub-request, which must not create the user again
+                if ($event->isMainRequest()) {
+                    $this->fixtures->aCustomUser($firstUser['username'], $firstUser['email'], 'password1234');
+                }
+            },
+            -10200,
+        );
+
+        // and given
+        $data = [
+            'username' => $secondUser['username'],
+            'email' => $secondUser['email'],
+            'password' => 'password1234',
+        ];
+
+        // when
+        $this->client->jsonRequest('POST', '/api/register', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(422);
+
+        // and then
+        $response = json_decode($this->client->getResponse()->getContent(), true);
+        self::assertSame([$expectedInvalidField], array_column($response['violations'], 'propertyPath'));
+
+        // and then
+        self::assertSame(1, $this->userRepository->count());
+    }
+
+    /**
      * @param list<string> $expectedErrors
      */
     #[Test]
@@ -143,6 +189,25 @@ final class RegistrationControllerTest extends WebTestCase
         // then
         $response = json_decode($this->client->getResponse()->getContent(), true);
         self::assertSame($expectedErrors, array_column($response['violations'], 'title'));
+    }
+
+    /**
+     * @return iterable<string, array<string, string|array{username: string, email: string}>>
+     */
+    public static function provideUsersRegisteringAtTheSameTime(): iterable
+    {
+        return [
+            'usernames differ only in letter case' => [
+                'firstUser' => ['username' => 'victor_1', 'email' => 'first@example.com'],
+                'secondUser' => ['username' => 'Victor_1', 'email' => 'second@example.com'],
+                'expectedInvalidField' => 'username',
+            ],
+            'emails differ only in letter case' => [
+                'firstUser' => ['username' => 'First_User', 'email' => 'victor@example.com'],
+                'secondUser' => ['username' => 'Second_User', 'email' => 'Victor@Example.com'],
+                'expectedInvalidField' => 'email',
+            ],
+        ];
     }
 
     /**

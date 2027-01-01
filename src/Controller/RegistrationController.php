@@ -7,14 +7,18 @@ namespace App\Controller;
 use App\DTO\RegisterUserRequest;
 use App\Entity\User;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Exception\ValidationFailedException;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class RegistrationController extends AbstractController
 {
@@ -37,6 +41,7 @@ class RegistrationController extends AbstractController
         #[MapRequestPayload(acceptFormat: 'json')] RegisterUserRequest $registerUserRequest,
         UserPasswordHasherInterface $passwordHasher,
         EntityManagerInterface $entityManager,
+        ValidatorInterface $validator,
     ): JsonResponse {
         $user = new User();
         $user->setUsername($registerUserRequest->username);
@@ -46,7 +51,17 @@ class RegistrationController extends AbstractController
         $user->setUpdatedAt(new DateTimeImmutable());
 
         $entityManager->persist($user);
-        $entityManager->flush();
+
+        try {
+            $entityManager->flush();
+        } catch (UniqueConstraintViolationException) {
+            // another request took the username or email after the first validation
+            $violations = $validator->validate($registerUserRequest);
+
+            throw new UnprocessableEntityHttpException(
+                previous: new ValidationFailedException($registerUserRequest, $violations),
+            );
+        }
 
         return $this->json(
             ['id' => $user->getId(), 'username' => $user->getUsername()],

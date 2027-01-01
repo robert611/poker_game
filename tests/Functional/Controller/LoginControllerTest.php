@@ -91,6 +91,20 @@ final class LoginControllerTest extends WebTestCase
         self::assertBrowserNotHasCookie('MOCKSESSID');
     }
 
+    /**
+     * @param array<string, string> $data
+     */
+    #[Test]
+    #[DataProvider('provideIncompleteData')]
+    public function it_rejects_incomplete_data(array $data): void
+    {
+        // when
+        $this->client->jsonRequest('POST', '/api/login', $data);
+
+        // then
+        self::assertResponseStatusCodeSame(400);
+    }
+
     #[Test]
     public function it_returns_error_in_polish(): void
     {
@@ -150,6 +164,18 @@ final class LoginControllerTest extends WebTestCase
         return [
             'wrong password' => ['Victor_1', 'password12345'],
             'unknown username' => ['Victor_2', 'password1234'],
+            'different letter case' => ['victor_1', 'password1234'],
+        ];
+    }
+
+    /**
+     * @return iterable<string, array{array<string, string>}>
+     */
+    public static function provideIncompleteData(): iterable
+    {
+        return [
+            'missing username' => [['password' => 'password1234']],
+            'missing password' => [['username' => 'Victor_1']],
         ];
     }
 }

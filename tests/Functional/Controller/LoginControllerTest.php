@@ -165,6 +165,7 @@ final class LoginControllerTest extends WebTestCase
             'wrong password' => ['Victor_1', 'password12345'],
             'unknown username' => ['Victor_2', 'password1234'],
             'different letter case' => ['victor_1', 'password1234'],
+            'text after NUL character' => ["Victor_1\0a", 'password1234'],
         ];
     }
 
